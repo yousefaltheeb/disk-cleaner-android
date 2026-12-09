@@ -7,6 +7,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.app.Activity;
+import java.io.File;
 
 public class Main extends Activity {
 
@@ -45,21 +46,27 @@ public class Main extends Activity {
 
     void cleanCache() {
         long freed = deleteDir(getCacheDir());
-        for (android.io.File dir : getExternalCacheDirs()) {
-            if (dir != null) freed += deleteDir(dir);
+        File[] externalCacheDirs = getExternalCacheDirs();
+        if (externalCacheDirs != null) {
+            for (File dir : externalCacheDirs) {
+                if (dir != null) freed += deleteDir(dir);
+            }
         }
         tvResult.setText("تم توفير: " + formatSize(freed));
         showStorage();
     }
 
-    long deleteDir(android.io.File dir) {
+    long deleteDir(File dir) {
         long size = 0;
         if (dir != null && dir.isDirectory()) {
-            for (android.io.File child : dir.listFiles()) {
-                if (child.isDirectory()) size += deleteDir(child);
-                else {
-                    size += child.length();
-                    child.delete();
+            File[] children = dir.listFiles();
+            if (children != null) {
+                for (File child : children) {
+                    if (child.isDirectory()) size += deleteDir(child);
+                    else {
+                        size += child.length();
+                        child.delete();
+                    }
                 }
             }
         }
