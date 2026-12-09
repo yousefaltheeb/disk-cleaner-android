@@ -4,7 +4,9 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.StatFs;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.app.Activity;
 import java.io.File;
@@ -17,11 +19,27 @@ public class Main extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
 
-        tvStorage = findViewById(R.id.tvStorage);
-        tvResult = findViewById(R.id.tvResult);
-        btnClean = findViewById(R.id.btnClean);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setPadding(40, 40, 40, 40);
+
+        tvStorage = new TextView(this);
+        tvStorage.setTextSize(18);
+        tvStorage.setTextColor(0xFF000000);
+
+        tvResult = new TextView(this);
+        tvResult.setTextSize(18);
+        tvResult.setTextColor(0xFF000000);
+
+        btnClean = new Button(this);
+        btnClean.setText("نظف الآن");
+
+        root.addView(tvStorage);
+        root.addView(tvResult);
+        root.addView(btnClean);
+
+        setContentView(root);
 
         showStorage();
 
